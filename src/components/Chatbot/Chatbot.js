@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
@@ -170,13 +169,29 @@ function Chatbot() {
     setLoading(true);
 
     try {
+      // Get deployed backend URL
+      const apiBaseUrl = process.env.REACT_APP_API_URL
+        ? process.env.REACT_APP_API_URL.trim().replace(/\/+$/, "")
+        : "";
+
+      console.log("Dhvani AI Backend URL:", apiBaseUrl || "(missing)");
+
+      if (!apiBaseUrl) {
+        throw new Error(
+          "Backend URL is missing. Set REACT_APP_API_URL in Vercel Environment Variables and redeploy the frontend."
+        );
+      }
+
       const response = await axios.post(
-        "http://localhost:5000/api/chat",
+        `${apiBaseUrl}/api/chat`,
         {
           message: userMessage,
         },
         {
           timeout: 30000,
+          headers: {
+            "Content-Type": "application/json",
+          },
         }
       );
 
@@ -221,7 +236,7 @@ function Chatbot() {
     }
   };
 
-  // Reusable Other Questions dropdown
+  // Other Questions dropdown
   const renderOtherQuestions = () => (
     <div className="other-questions">
       <details className="main-question-dropdown">
@@ -288,16 +303,13 @@ function Chatbot() {
 
             {/* Header */}
             <div className="chatbot-header">
-
               <div className="chatbot-avatar">
                 <Bot size={22} />
               </div>
 
               <div className="chatbot-header-info">
                 <h3>Dhvani AI</h3>
-                <span>
-                  Here to help you discover ✨
-                </span>
+                <span>Here to help you discover ✨</span>
               </div>
 
               <button
@@ -307,12 +319,10 @@ function Chatbot() {
               >
                 <X size={20} />
               </button>
-
             </div>
 
             {/* Messages */}
             <div className="chatbot-messages">
-
               {messages.map((msg, index) => {
                 const showOtherQuestions =
                   msg.role === "assistant" &&
@@ -323,7 +333,6 @@ function Chatbot() {
                     key={index}
                     className={`chat-message ${msg.role}`}
                   >
-
                     {/* Avatar */}
                     <div className="message-avatar">
                       {msg.role === "assistant" ? (
@@ -335,10 +344,8 @@ function Chatbot() {
 
                     {/* Message Content */}
                     <div className="message-text">
-
                       {msg.role === "assistant" ? (
                         <>
-                          {/* Assistant Answer */}
                           {!showOtherQuestions && (
                             <ReactMarkdown
                               remarkPlugins={[remarkGfm]}
@@ -347,13 +354,11 @@ function Chatbot() {
                             </ReactMarkdown>
                           )}
 
-                          {/* Dropdown after every assistant answer */}
                           {index > 0 && renderOtherQuestions()}
                         </>
                       ) : (
                         msg.text
                       )}
-
                     </div>
                   </div>
                 );
@@ -386,7 +391,6 @@ function Chatbot() {
                   ))}
                 </div>
               )}
-
             </div>
 
             {/* Input */}
@@ -397,7 +401,6 @@ function Chatbot() {
                 sendMessage();
               }}
             >
-
               <input
                 type="text"
                 value={message}
@@ -413,9 +416,7 @@ function Chatbot() {
               >
                 <Send size={18} />
               </button>
-
             </form>
-
           </motion.div>
         )}
       </AnimatePresence>
@@ -438,7 +439,6 @@ function Chatbot() {
           <MessageCircle size={25} />
         )}
       </motion.button>
-
     </div>
   );
 }
