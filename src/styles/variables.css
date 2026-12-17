@@ -1,0 +1,22 @@
+:root {
+  --bg-main: #fff8f5;
+  --bg-secondary: #fceef0;
+
+  --pink: #d99aa8;
+  --pink-light: #f8e6ea;
+  --lavender: #ede8f7;
+  --sage: #e8efe3;
+  --peach: #f8eddf;
+
+  --text-dark: #292326;
+  --text-secondary: #65585c;
+  --text-muted: #96888b;
+
+  --border: #eadde0;
+
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+
+  --shadow-soft: 0 12px 35px rgba(80, 50, 60, 0.07);
+  --radius-card: 24px;
+}
