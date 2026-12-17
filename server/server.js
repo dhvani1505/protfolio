@@ -6,15 +6,17 @@ const cors = require("cors");
 
 const app = express();
 
-// Allow both React development ports
 const allowedOrigins = [
   "http://localhost:3000",
-  "http://localhost:3001"
+  "http://localhost:3001",
+  "https://protfolio-five-sage.vercel.app"
 ];
 
-app.use(cors({
-  origin: allowedOrigins
-}));
+app.use(
+  cors({
+    origin: allowedOrigins
+  })
+);
 
 app.use(express.json());
 
@@ -26,6 +28,6 @@ app.get("/", (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on port ${PORT}`);
 });
